@@ -72,12 +72,19 @@ Ideally from the start of a project, but in practice at one of four moments: at 
 - `references/modules/*.md`: feature modules
 - `references/risk-cards.md`, `report-template.md`, `coverage-ledger-template.md`
 - `scripts/prescan.mjs`: static pre-scan
+- `CHANGELOG.md`: what changed between versions
 
 Pre-scan on Windows PowerShell: `node .\scripts\prescan.mjs C:\work\app-copy --json C:\work\audit\inventory.json`
 
 ## Install
 
 Copy this folder into the skills directory of your agent. Example for Claude Code on Windows PowerShell: `$HOME\.claude\skills\vibe-coding-security-review\`. For Codex and other agents use their own skills directory (see their documentation); the same skill package is expected to work, but this has not been tested here.
+
+## Share results and feedback
+
+This is v0.1 and it gets better with real use. Please open an issue on this repository with what you saw: where the skill helped, where it was wrong or too heavy, and how it behaved on your project (mode and weight it chose, whether rounds finished, what it marked `NOT VERIFIED`). Comparing how the skill read other people's projects is especially welcome.
+
+Rules for sharing: only describe projects you own or have permission to audit. Never post secrets, customer data or an unfixed, exploitable weakness of a live system that is not yours (tell its owner privately first). Anonymise paths and names where possible.
 
 ## License and contact
 
@@ -156,12 +163,19 @@ Najlepiej od początku projektu, ale w praktyce w jednym z czterech momentów: n
 - `references/modules/*.md`: moduły funkcji
 - `references/risk-cards.md`, `report-template.md`, `coverage-ledger-template.md`
 - `scripts/prescan.mjs`: statyczny pre-scan
+- `CHANGELOG.md`: zmiany między wersjami
 
 Pre-scan w Windows PowerShell: `node .\scripts\prescan.mjs C:\work\app-copy --json C:\work\audit\inventory.json`
 
 ## Instalacja
 
 Skopiuj ten folder do katalogu skilli swojego agenta. Przykład dla Claude Code w PowerShell: `$HOME\.claude\skills\vibe-coding-security-review\`. Dla Codex i innych agentów użyj ich katalogu skilli (zob. dokumentacja); ten sam pakiet powinien działać, ale tego tu nie testowano.
+
+## Dziel się wynikami i uwagami
+
+To wersja v0.1 i będzie lepsza dzięki prawdziwemu użyciu. Otwórz zgłoszenie (issue) w tym repozytorium z tym, co zobaczyłeś: gdzie skill pomógł, gdzie się mylił lub był zbyt ciężki i jak zachował się na Twoim projekcie (jaki tryb i wagę wybrał, czy rundy się skończyły, co oznaczył jako `NOT VERIFIED`). Szczególnie mile widziane jest porównanie, jak skill odczytał cudze projekty.
+
+Zasady: opisuj tylko projekty, które są Twoje albo masz zgodę na ich audyt. Nigdy nie publikuj sekretów, danych klientów ani niezałatanej, możliwej do wykorzystania luki w cudzym działającym systemie (najpierw powiadom właściciela prywatnie). Tam, gdzie się da, zanonimizuj ścieżki i nazwy.
 
 ## Licencja i kontakt
 
