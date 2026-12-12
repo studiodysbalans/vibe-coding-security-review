@@ -1,6 +1,6 @@
 # vibe-coding-security-review
 
-Skill dla agentów (Claude, Codex) do audytu bezpieczeństwa i zgodności aplikacji pisanych z pomocą AI.
+Skill dla agentów (Claude, Codex, Gemini etc.) do audytu bezpieczeństwa i zgodności aplikacji pisanych z pomocą AI.
 
 ## Co robi
 
@@ -13,10 +13,6 @@ Najważniejsza zasada: czego nie zweryfikowano, tego nie wolno uznać za zaliczo
 ## Dla kogo
 
 Dla osób, które budują aplikacje z agentami AI, zwłaszcza bez dużego doświadczenia programistycznego, i chcą wiedzieć, co sprawdzić przed publikacją. Także dla programistów, którzy chcą uporządkować przegląd kodu wygenerowanego przez AI.
-
-## Jak powstał
-
-Zaczął się od krótkiej listy kontrolnej, złożonej z wiedzy zebranej z kilku źródeł. Potem ją konfrontowałem i rozbudowywałem z pomocą Claude, Gemini i ChatGPT/Codex. Przegląd pokazał, że sama lista to za mało: potrzebna jest procedura z dowodami, statusami i ponowną weryfikacją.
 
 ## Pliki
 
