@@ -82,7 +82,7 @@ Copy this folder into the skills directory of your agent. Example for Claude Cod
 
 ## Share results and feedback
 
-This is v0.1 and it gets better with real use. Please open an issue on this repository with what you saw: where the skill helped, where it was wrong or too heavy, and how it behaved on your project (mode and weight it chose, whether rounds finished, what it marked `NOT VERIFIED`). Comparing how the skill read other people's projects is especially welcome.
+This is v0.1 and it gets better with real use. Please post in [Discussions, Show and tell](../../discussions/categories/show-and-tell) (there is a form) with what you saw (bugs in the skill itself go to Issues): where the skill helped, where it was wrong or too heavy, and how it behaved on your project (mode and weight it chose, whether rounds finished, what it marked `NOT VERIFIED`). Comparing how the skill read other people's projects is especially welcome.
 
 Rules for sharing: only describe projects you own or have permission to audit. Never post secrets, customer data or an unfixed, exploitable weakness of a live system that is not yours (tell its owner privately first). Anonymise paths and names where possible.
 
@@ -173,7 +173,7 @@ Skopiuj ten folder do katalogu skilli swojego agenta. Przykład dla Claude Code 
 
 ## Dziel się wynikami i uwagami
 
-To wersja v0.1 i będzie lepsza dzięki prawdziwemu użyciu. Otwórz zgłoszenie (issue) w tym repozytorium z tym, co zobaczyłeś: gdzie skill pomógł, gdzie się mylił lub był zbyt ciężki i jak zachował się na Twoim projekcie (jaki tryb i wagę wybrał, czy rundy się skończyły, co oznaczył jako `NOT VERIFIED`). Szczególnie mile widziane jest porównanie, jak skill odczytał cudze projekty.
+To wersja v0.1 i będzie lepsza dzięki prawdziwemu użyciu. Napisz w [Discussions, Show and tell](../../discussions/categories/show-and-tell) (jest formularz) z tym, co zobaczyłeś (błędy samego skilla zgłaszaj jako Issues): gdzie skill pomógł, gdzie się mylił lub był zbyt ciężki i jak zachował się na Twoim projekcie (jaki tryb i wagę wybrał, czy rundy się skończyły, co oznaczył jako `NOT VERIFIED`). Szczególnie mile widziane jest porównanie, jak skill odczytał cudze projekty.
 
 Zasady: opisuj tylko projekty, które są Twoje albo masz zgodę na ich audyt. Nigdy nie publikuj sekretów, danych klientów ani niezałatanej, możliwej do wykorzystania luki w cudzym działającym systemie (najpierw powiadom właściciela prywatnie). Tam, gdzie się da, zanonimizuj ścieżki i nazwy.
 

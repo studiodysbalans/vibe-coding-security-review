@@ -1,0 +1,75 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share how the skill behaved on a project. Only describe projects you own or have permission to audit.
+        Never post secrets, customer data, or an unfixed exploitable weakness of someone else's live system (tell the owner privately first).
+        Udostepnij, jak skill zachowal sie na projekcie. Opisuj tylko projekty wlasne lub takie, na ktore masz zgode.
+        Nie publikuj sekretow, danych klientow ani niezalatanej luki w cudzym dzialajacym systemie.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode used / Uzyty tryb
+      options:
+        - red-flag-triage
+        - change-review
+        - focused-review
+        - full-audit
+        - did not get past triage / nie wyszlo poza triage
+    validations:
+      required: true
+  - type: dropdown
+    id: weight
+    attributes:
+      label: Weight the skill chose / Wybrana waga
+      options:
+        - LOW
+        - MEDIUM
+        - HIGH
+        - CRITICAL
+        - not chosen / nie wybrano
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Project stage / Etap projektu
+      options:
+        - start
+        - in progress
+        - pre-release
+        - live
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model / Agent i model
+      placeholder: e.g. Claude Code, Codex
+  - type: input
+    id: size
+    attributes:
+      label: Rough project size / Rozmiar projektu
+      placeholder: e.g. 60 files, JS + one serverless function
+  - type: textarea
+    id: finished
+    attributes:
+      label: Did the rounds finish? / Czy rundy sie skonczyly?
+      description: How many rounds completed, and did the ledger and resume work?
+  - type: textarea
+    id: helped
+    attributes:
+      label: What helped / Co pomoglo
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Where it was wrong, too heavy or unclear / Gdzie sie mylil, byl zbyt ciezki lub niejasny
+  - type: textarea
+    id: notverified
+    attributes:
+      label: What it marked NOT VERIFIED / Co oznaczyl jako NOT VERIFIED
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmation / Potwierdzenie
+      options:
+        - label: This is my project or I have permission, and this post contains no secrets, customer data or unfixed exploitable weaknesses of a live system. / To moj projekt lub mam zgode, a wpis nie zawiera sekretow, danych klientow ani niezalatanych luk w dzialajacym systemie.
+          required: true
