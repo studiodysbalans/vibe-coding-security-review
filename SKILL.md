@@ -25,7 +25,7 @@ Full procedure: [references/audit-protocol.md](references/audit-protocol.md). Se
 ## Flow
 
 1. **Intake.** Establish what is being audited (the *audit unit*, §1). Ask only if the boundary is genuinely unclear.
-2. **Pre-scan** (static, executes nothing). PowerShell: `node .\scripts\prescan.mjs <path-to-copy> --json <path-outside-repo>\inventory.json`. Bash: `node scripts/prescan.mjs <path-to-copy> --json <path-outside-repo>/inventory.json`. If Node is unavailable or not allowed, do a manual inventory and say that the inventory is manual.
+2. **Pre-scan** (static, executes nothing). PowerShell: `node .\scripts\prescan.mjs <path-to-copy> --json <path-outside-repo>\inventory.json`. Bash: `node scripts/prescan.mjs <path-to-copy> --json <path-outside-repo>/inventory.json`. If Node is unavailable or not allowed but Python 3.8+ is, use the equivalent port: PowerShell `python .\scripts\prescan.py <path-to-copy> --json <path-outside-repo>\inventory.json`, Bash `python3 scripts/prescan.py <path-to-copy> --json <path-outside-repo>/inventory.json`. Both scripts take the same options and write the same inventory fields (the baseline from one can be used with the other, but check the fingerprint matches before relying on it). If neither runs, do a manual inventory and say that the inventory is manual.
 3. **Triage** (light, §2). Read README, manifests, config and the pre-scan output. Do not read the whole codebase. Produce the triage card below.
 4. **Confirm.** For `focused-review` and `full-audit` (and any run with a heavy load), present the card and ask one confirmation question. `red-flag-triage` and `change-review` may start right away.
 5. **Run** the chosen mode (§3 to §5), loading only the modules that are present in scope (§7).
@@ -113,3 +113,4 @@ Per significant risk, in plain language: what can happen, who is affected, how l
 - `references/report-template.md`: report structure and mandatory texts
 - `references/coverage-ledger-template.md`: checkpoint and resume format
 - `scripts/prescan.mjs`: static, read-only pre-scan (Node.js 18+, no dependencies)
+- `scripts/prescan.py`: the same pre-scan as a Python 3.8+ port (stdlib only), for agents without Node.js

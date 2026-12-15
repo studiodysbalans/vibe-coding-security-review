@@ -20,6 +20,7 @@ What we tested:
 
 - The pre-scan script (`scripts/prescan.mjs`, v1.1.0) ran on made-up sample projects.
 - It also ran once on a text-only copy of a small JavaScript game.
+- A Python port of the script (`scripts/prescan.py`) gave the same summary and fingerprint as the Node script on one small made-up project. It has not run on a real project.
 - Another AI agent tried the skill on two small projects. It rated both as HIGH risk and correctly asked for at least 5 rounds. It did not lower that number on its own. Then it hit a usage limit, before the audit itself began.
 
 What we have not tested in real use:
@@ -55,7 +56,7 @@ The skill also:
 ## How does it work?
 
 1. **You agree on the scope.** What will be checked, and what stage is the project at (`START`, `IN_PROGRESS`, `PRE_RELEASE` or `LIVE`)?
-2. **A script scans your files** (`scripts/prescan.mjs`). It only reads them. It needs Node 18 or newer and no other packages. It lists your files and flags things to check. It also records a digital fingerprint of each file and of the whole project, so changes can be spotted later.
+2. **A script scans your files** (`scripts/prescan.mjs`). It only reads them. It needs Node 18 or newer and no other packages. If you have no Node.js, use the Python version (`scripts/prescan.py`, Python 3.8 or newer). It lists your files and flags things to check. It also records a digital fingerprint of each file and of the whole project, so changes can be spotted later.
 3. **You get a summary card.** It shows the risk level (LOW to CRITICAL), the suggested mode and the expected effort. Before an expensive mode, you must confirm.
 4. **The agent checks your project in rounds.** Each round looks from a different angle: access, data flow, secrets and dependencies, logic and cost, privacy and AI, and attacks. In each round, it accounts for every file in scope.
 5. **You get a report, and the agent stops.** It fixes things only if you ask.
@@ -134,7 +135,8 @@ If you agree, the skill adds one line to your agent's instruction file (such as 
 - `references/risk-cards.md`: plain descriptions of risks
 - `references/report-template.md`: the report template
 - `references/coverage-ledger-template.md`: the audit record template
-- `scripts/prescan.mjs`: the scanning script
+- `scripts/prescan.mjs`: the scanning script (Node.js)
+- `scripts/prescan.py`: the same script for Python, for agents without Node.js
 - `CHANGELOG.md`: what changed between versions
 
 ## How to run the script
@@ -143,6 +145,12 @@ In Windows PowerShell:
 
 ```powershell
 node .\scripts\prescan.mjs C:\work\app-copy --json C:\work\audit\inventory.json
+```
+
+Without Node.js:
+
+```powershell
+python .\scripts\prescan.py C:\work\app-copy --json C:\work\audit\inventory.json
 ```
 
 ## How to install
@@ -157,7 +165,9 @@ The `SKILL.md` format is a shared standard. Copy this whole folder into your age
 
 The skill works in OpenAI's agent, but a usage limit stopped our run before a full audit. We have not tested it in Antigravity. See the documentation from [OpenAI](https://learn.chatgpt.com/docs/build-skills) and [Antigravity](https://antigravity.google/docs/skills).
 
-**Gemini:** this package is not adapted for the Gemini app. Its [documentation](https://support.google.com/gemini/answer/17094296) lists `.js` scripts as supported, but not `.mjs`. We have not tested the skill in the Gemini app. The app and Antigravity are separate tools.
+**Gemini desktop app:** according to the author's own tests, the app rejects the whole package because of the `.mjs` file, and its sandbox has no Node.js. Google's [documentation](https://support.google.com/gemini/answer/17094296) lists `.js` as supported but does not mention `.mjs`. Before you upload, delete `scripts/prescan.mjs` and any `__pycache__` folder, and keep `scripts/prescan.py`. We have not tested this workaround.
+
+**Other Google agents** that run in your own environment (for example Antigravity) should be able to run `scripts/prescan.mjs` with Node.js. We have not tested this either.
 
 ## Share your results
 
@@ -207,6 +217,7 @@ Co przetestowaliśmy:
 
 - Skrypt do wstępnego skanowania (`scripts/prescan.mjs`, v1.1.0) sprawdził przykładowe, sztucznie przygotowane projekty.
 - Raz sprawdził też tekstową kopię małej gry w JavaScript.
+- Port skryptu w Pythonie (`scripts/prescan.py`) dał to samo podsumowanie i ten sam odcisk co skrypt w Node na jednym małym, sztucznym projekcie. Na prawdziwym projekcie jeszcze nie działał.
 - Inny agent AI próbował użyć skilla na dwóch małych projektach. Ocenił ryzyko obu jako HIGH i słusznie zażądał co najmniej 5 rund. Sam nie obniżył tej liczby. Potem skończył mu się limit, zanim zaczął właściwy audyt.
 
 Czego nie sprawdziliśmy w praktyce:
@@ -242,7 +253,7 @@ Skill także:
 ## Jak to działa?
 
 1. **Ustalacie zakres.** Co skill ma sprawdzić i na jakim etapie jest projekt (`START`, `IN_PROGRESS`, `PRE_RELEASE` lub `LIVE`)?
-2. **Skrypt skanuje pliki** (`scripts/prescan.mjs`). Tylko je czyta. Wymaga Node 18 lub nowszego i żadnych dodatkowych pakietów. Tworzy listę plików i zaznacza, co trzeba sprawdzić. Zapisuje też cyfrowy odcisk (hash) plików i całego projektu, żeby później wykryć zmiany.
+2. **Skrypt skanuje pliki** (`scripts/prescan.mjs`). Tylko je czyta. Wymaga Node 18 lub nowszego i żadnych dodatkowych pakietów. Jeśli nie masz Node.js, użyj wersji w Pythonie (`scripts/prescan.py`, Python 3.8 lub nowszy). Tworzy listę plików i zaznacza, co trzeba sprawdzić. Zapisuje też cyfrowy odcisk (hash) plików i całego projektu, żeby później wykryć zmiany.
 3. **Dostajesz kartę z podsumowaniem.** Widzisz poziom ryzyka (od LOW do CRITICAL), proponowany tryb i przewidywany nakład. Przed drogim trybem musisz potwierdzić.
 4. **Agent sprawdza projekt w rundach.** Każda runda patrzy z innej strony: dostęp, przepływ danych, sekrety i zależności, logika i koszty, prywatność i AI oraz możliwe ataki. W każdej rundzie rozlicza każdy plik z zakresu.
 5. **Dostajesz raport, a agent się zatrzymuje.** Poprawia tylko na Twoją prośbę.
@@ -321,7 +332,8 @@ Jeśli się zgodzisz, skill dopisze jedną linię do pliku z instrukcjami agenta
 - `references/risk-cards.md`: proste opisy ryzyk
 - `references/report-template.md`: szablon raportu
 - `references/coverage-ledger-template.md`: szablon zapisu przebiegu audytu
-- `scripts/prescan.mjs`: skrypt skanujący
+- `scripts/prescan.mjs`: skrypt skanujący (Node.js)
+- `scripts/prescan.py`: ten sam skrypt w Pythonie, dla agentów bez Node.js
 - `CHANGELOG.md`: zmiany między wersjami
 
 ## Jak uruchomić skrypt?
@@ -330,6 +342,12 @@ W Windows PowerShell:
 
 ```powershell
 node .\scripts\prescan.mjs C:\work\app-copy --json C:\work\audit\inventory.json
+```
+
+Bez Node.js:
+
+```powershell
+python .\scripts\prescan.py C:\work\app-copy --json C:\work\audit\inventory.json
 ```
 
 ## Jak zainstalować?
@@ -344,7 +362,9 @@ Format `SKILL.md` to wspólny standard. Skopiuj cały ten folder do katalogu ski
 
 Skill działa w agencie OpenAI, ale limit użycia przerwał naszą próbę przed pełnym audytem. W Antigravity go nie testowaliśmy. Zobacz dokumentację [OpenAI](https://learn.chatgpt.com/docs/build-skills) i [Antigravity](https://antigravity.google/docs/skills).
 
-**Gemini:** ten pakiet nie jest dostosowany do aplikacji Gemini. Jej [dokumentacja](https://support.google.com/gemini/answer/17094296) wymienia obsługiwane skrypty `.js`, ale nie `.mjs`. Nie testowaliśmy skilla w aplikacji Gemini. Ta aplikacja i Antigravity to osobne narzędzia.
+**Aplikacja Gemini na komputer:** według własnych testów autora aplikacja odrzuca cały pakiet z powodu pliku `.mjs`, a jej piaskownica nie ma Node.js. [Dokumentacja](https://support.google.com/gemini/answer/17094296) Google wymienia `.js` jako obsługiwane, ale nie wspomina o `.mjs`. Przed wgraniem usuń `scripts/prescan.mjs` i ewentualny folder `__pycache__`, a zostaw `scripts/prescan.py`. Tego obejścia nie testowaliśmy.
+
+**Inni agenci Google** uruchamiani w Twoim własnym środowisku (na przykład Antigravity) powinni móc uruchomić `scripts/prescan.mjs` w Node.js. Tego też nie testowaliśmy.
 
 ## Podziel się wynikami
 

@@ -13,7 +13,7 @@ Weight: <level>  Reasons: <short>   Rounds planned: <n> (<lens letters>)   Minim
 ## Snapshot
 Commit/branch: <id or "no git">   Working tree: clean | dirty | unknown
 Fingerprint: <sha256 from prescan>   Inventory file: <path outside repo>
-Tool: prescan.mjs <version/date>
+Tool: prescan.mjs or prescan.py <version/date>
 
 ## Coverage (file x round)
 Legend: DONE | DONE+F-nnn | N/A_FOR_LENS(NA-ASSET | NA-NOFEATURE | NA-GENERATED | NA-OTHER:<reason>) | PENDING | INCOMPLETE | NEEDS_RECHECK

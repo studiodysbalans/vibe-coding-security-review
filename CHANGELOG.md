@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (2026-12-15)
+
+- **Python pre-scan.** New `scripts/prescan.py` (Python 3.8+, stdlib only): a port of `prescan.mjs` for agents that have Python but no Node.js. Same options, same guarantees (read-only, no git, no network, sensitive files not read). `SKILL.md` says which script to use.
+- **Checked so far:** on one small made-up project, both scripts gave the same summary and the same fingerprint. Not tested on a real project. Not tested on Python 3.8 (3.13 only) or on a real Windows console.
+- Both scripts keep version 1.1.0. Whether to bump the version is still open.
+
 ## v0.1 (2026-12-12)
 
 Status: needs tweaks and testing on a larger project.
@@ -33,6 +39,12 @@ Status: needs tweaks and testing on a larger project.
 ---
 
 # Historia zmian (PL)
+
+## Niewydane (2026-12-15)
+
+- **Pre-scan w Pythonie:** nowy `scripts/prescan.py` (Python 3.8+, tylko biblioteka standardowa): port `prescan.mjs` dla agentów, które mają Pythona, ale nie mają Node.js. Te same opcje i gwarancje (tylko odczyt, bez gita i sieci, pliki wrażliwe nieczytane). `SKILL.md` mówi, którego skryptu użyć.
+- **Sprawdzone dotąd:** na jednym małym, sztucznym projekcie oba skrypty dały to samo podsumowanie i ten sam odcisk. Nie sprawdzono na prawdziwym projekcie, na Pythonie 3.8 (tylko 3.13) ani na prawdziwej konsoli Windows.
+- Oba skrypty mają wersję 1.1.0. Czy podnosić wersję, jeszcze nie rozstrzygnięto.
 
 ## v0.1 (2026-12-12)
 
